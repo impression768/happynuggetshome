@@ -85,7 +85,7 @@ test("Markdown discovery resolves to complete public records and preserves statu
   assert.match(research, /active development/);
   const profile = await read("profile.md");
   assert.match(profile, /6\+ years/);
-  assert.match(profile, /mailto:yo.livy7@gmail.com/);
+  assert.match(profile, /mailto:eugene\.livschitz@gmail\.com/);
 });
 
 test("excluded project records stay out of discovery and legacy routes remain available", async () => {

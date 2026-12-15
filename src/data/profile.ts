@@ -28,5 +28,5 @@ export const profile = {
       "url": "https://gitlab.com/yo-livy"
     }
   ],
-  "email": "yo.livy7@gmail.com"
+  "email": "eugene.livschitz@gmail.com"
 } as const;

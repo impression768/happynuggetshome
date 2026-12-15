@@ -1,3 +1,5 @@
+import { profile } from "../data/profile";
+
 export function SiteFooter() {
   return (
     <footer className="border-t-2 border-ink bg-ink text-paper">
@@ -23,7 +25,7 @@ export function SiteFooter() {
             <a className="transition-colors hover:text-rose" href="/#contact">
               Contact
             </a>
-            <a className="transition-colors hover:text-jade" href="mailto:yo.livy7@gmail.com">
+            <a className="transition-colors hover:text-jade" href={`mailto:${profile.email}`}>
               Email
             </a>
           </nav>
