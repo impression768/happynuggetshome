@@ -30,7 +30,7 @@ export function pageHead(project?: Project, pageType: "home" | "experience" = "h
     description, inLanguage: "en", author: { "@id": person["@id"] },
     mainEntity: {
       "@type": "CreativeWork", name: project.title, description: project.summary,
-      url: canonical, keywords: project.techStack.join(", "), image,
+      url: canonical, keywords: project.techStack.join(", ") || undefined, image,
     },
   } : {
     "@type": "ProfilePage", "@id": `${canonical}#page`, url: canonical, name: title,
@@ -60,12 +60,16 @@ export function pageHead(project?: Project, pageType: "home" | "experience" = "h
 }
 
 export function projectMarkdown(project: Project) {
+  const sections = [
+    ["What shipped", project.highlights.map((item) => `- ${item}`).join("\n")],
+    ["Technical details", project.technical.map((item) => `- ${item}`).join("\n")],
+    ["Technology", project.techStack.join(", ")],
+  ];
   return [
     `# ${project.title}`, `Portfolio record by ${profile.name}`, `Canonical page: ${absoluteUrl(`/projects/${project.id}/`)}`,
     project.context, project.summary, "## My contribution", project.contribution,
-    "## The hard part", project.challenge, "## What shipped", project.highlights.map((item) => `- ${item}`).join("\n"),
-    "## Technical details", project.technical.map((item) => `- ${item}`).join("\n"),
-    "## Technology", project.techStack.join(", "),
+    "## The hard part", project.challenge,
+    ...sections.filter(([, body]) => body.length > 0).flatMap(([heading, body]) => [`## ${heading}`, body]),
     ...(project.url ? [`[${project.linkLabel ?? "Public website"}](${project.url})`] : []),
   ].join("\n\n") + "\n";
 }

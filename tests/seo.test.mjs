@@ -8,8 +8,11 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = process.env.SEO_DIST ?? join(root, "dist");
 const origin = "https://livytech.space";
-const ids = ["geniehr", "yourvisa-ai", "insight-genie", "aded", "ai-matching-platform", "voice-insight", "wellbeing-platform", "data-collection", "scientific-research-platform", "ptbn", "personalized-book"];
+const ids = ["geniehr", "ai-visa-platform", "insight-genie", "aded", "ai-matching-platform", "voice-insight", "wellbeing-platform", "data-collection", "scientific-research-platform", "ptbn", "personalized-book"];
 const routes = ["/", "/experience/", ...ids.map((id) => `/projects/${id}/`)];
+const overviewRoute = "/projects/ai-visa-platform/";
+const overviewHeadings = ["My contribution", "The hard part"];
+const fullHeadings = [...overviewHeadings, "What shipped", "Technical details", "Technology"];
 const read = (path) => readFile(join(dist, path), "utf8");
 const htmlFor = (route) => read(`${route.slice(1)}index.html`);
 const captures = (text, expression) => [...text.matchAll(expression)].map((match) => match[1]);
@@ -27,7 +30,10 @@ test("every selected page has complete readable content before JavaScript execut
     } else if (route === "/experience/") {
       for (const heading of ["PROFESSIONAL EXPERIENCE", "CORE EXPERTISE", "PROJECT EVIDENCE", "EDUCATION AND LANGUAGES", "EXPERIENCE SCOPE"]) assert.ok(html.includes(heading), heading);
     } else {
-      for (const heading of ["MY CONTRIBUTION", "THE HARD PART", "WHAT SHIPPED", "TECHNICAL DETAILS", "TECHNOLOGY"]) assert.ok(html.includes(heading), `${route}: ${heading}`);
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+      const expected = route === overviewRoute ? overviewHeadings : fullHeadings;
+      assert.deepEqual(captures(main, /<h2\b[^>]*>([^<]+)<\/h2>/g), expected.map((title) => title.toUpperCase()), route);
+      if (route === overviewRoute) assert.doesNotMatch(main, /href="https?:\/\//i);
     }
     // All local scripts, styles, and images referenced by the built HTML must exist.
     const assetPaths = captures(html, /(?:src|href)="(\/[^"#?]+)"/g).filter((path) => /\.(?:js|css|webp|png|svg|md)$/.test(path));
@@ -53,6 +59,7 @@ test("canonical, sharing, and structured metadata identify the correct individua
     assert.equal(graph[0].name, "Eugene Livschitz");
     assert.equal(graph[1].url, `${origin}${route}`);
     assert.equal(graph[1]["@type"], route.startsWith("/projects/") ? "WebPage" : "ProfilePage");
+    if (route === overviewRoute) assert.equal(graph[1].mainEntity.keywords, undefined);
     assert.equal(graph[0].sameAs.length, 3);
   }
   assert.equal(descriptions.size, routes.length);
@@ -78,7 +85,9 @@ test("Markdown discovery resolves to complete public records and preserves statu
     assert.match(markdown, /Canonical page: https:\/\/livytech.space\//);
     assert.doesNotMatch(markdown, /ORCCA|ToTwo|Randomize Medicine|\bNAGI\b/i);
     if (path !== "/profile.md") {
-      for (const heading of ["My contribution", "The hard part", "What shipped", "Technical details", "Technology"]) assert.ok(markdown.includes(`## ${heading}`));
+      const isOverview = path === `${overviewRoute}index.md`;
+      assert.deepEqual(captures(markdown, /^## (.+)$/gm), isOverview ? overviewHeadings : fullHeadings, path);
+      if (isOverview) assert.doesNotMatch(markdown, /\]\(https?:\/\//i);
     }
   }
   const research = await read("projects/scientific-research-platform/index.md");
@@ -119,7 +128,7 @@ test("expanded public experience is consistent, evidenced, and discoverable", as
   }
   assert.match(html, /Glance Tech<\/h3><p[^>]*>Full-Stack Developer<\/p>/);
   assert.match(markdown, /### Glance Tech\n\nFull-Stack Developer\n\nMar 2020 - Sep 2022/);
-  for (const id of ["geniehr", "yourvisa-ai", "aded", "voice-insight", "data-collection", "ptbn"]) {
+  for (const id of ["geniehr", "ai-visa-platform", "aded", "voice-insight", "data-collection", "ptbn"]) {
     assert.ok(html.includes(`href="/projects/${id}/"`), id);
     assert.ok(markdown.includes(`${origin}/projects/${id}/`), id);
   }

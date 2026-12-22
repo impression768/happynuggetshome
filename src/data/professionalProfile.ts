@@ -88,10 +88,10 @@ export const professionalProfile = {
   ],
   "capabilities": [
     {
-      "title": "Visa intake, document handling and payments",
-      "description": "Built multilingual email and group-roster intake, an AWS workflow for staff to review and deliver eVisas, and checkout that splits company credit and card payments per traveler.",
+      "title": "Applied AI in travel",
+      "description": "Designed experiences that give travelers clear guidance and help travel teams bring their judgment to the cases that need it.",
       "projectIds": [
-        "yourvisa-ai"
+        "ai-visa-platform"
       ]
     },
     {

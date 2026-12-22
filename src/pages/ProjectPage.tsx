@@ -25,9 +25,24 @@ export function ProjectPage({ project }: { project: Project }) {
         <article className="bg-paper"><div className="mx-auto max-w-4xl px-6 py-12 sm:py-16"><div className="divide-y-2 divide-ink border-y-2 border-ink">
           <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10"><h2 className="font-display text-sm">MY CONTRIBUTION</h2><p className="leading-relaxed text-ink/80">{project.contribution}</p></section>
           <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10"><h2 className="font-display text-sm">THE HARD PART</h2><p className="leading-relaxed text-ink/80">{project.challenge}</p></section>
-          <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10"><h2 className="font-display text-sm">WHAT SHIPPED</h2><DetailList items={project.highlights} /></section>
-          <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10"><h2 className="font-display text-sm">TECHNICAL DETAILS</h2><DetailList items={project.technical} /></section>
-          <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10"><h2 className="font-display text-sm">TECHNOLOGY</h2><p className="leading-relaxed text-ink/80">{project.techStack.join(" · ")}</p></section>
+          {project.highlights.length > 0 && (
+            <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10">
+              <h2 className="font-display text-sm">WHAT SHIPPED</h2>
+              <DetailList items={project.highlights} />
+            </section>
+          )}
+          {project.technical.length > 0 && (
+            <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10">
+              <h2 className="font-display text-sm">TECHNICAL DETAILS</h2>
+              <DetailList items={project.technical} />
+            </section>
+          )}
+          {project.techStack.length > 0 && (
+            <section className="grid gap-4 py-8 sm:grid-cols-[0.32fr_0.68fr] sm:gap-10">
+              <h2 className="font-display text-sm">TECHNOLOGY</h2>
+              <p className="leading-relaxed text-ink/80">{project.techStack.join(" · ")}</p>
+            </section>
+          )}
         </div><a className={`${button} mt-10 bg-cobalt text-cream`} href="/#projects">Back to projects</a></div></article>
       </main>
       <SiteFooter />

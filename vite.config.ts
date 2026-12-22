@@ -17,7 +17,7 @@ export default defineConfig({
         smilefit: resolve(root, "smilefit/index.html"),
         privacy: resolve(root, "privacy/index.html"),
         geniehr: resolve(root, "projects/geniehr/index.html"),
-        yourVisa: resolve(root, "projects/yourvisa-ai/index.html"),
+        aiVisaPlatform: resolve(root, "projects/ai-visa-platform/index.html"),
         insightGenie: resolve(root, "projects/insight-genie/index.html"),
         aded: resolve(root, "projects/aded/index.html"),
         aiMatchingPlatform: resolve(root, "projects/ai-matching-platform/index.html"),
