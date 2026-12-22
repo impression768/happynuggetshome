@@ -29,7 +29,7 @@ for the existing custom domain. This repository does not deploy as part of local
 
 ## Search and AI-readable content
 
-The homepage, experience page, and the ten selected project routes are rendered to complete HTML at
+The homepage, experience page, and all selected project routes are rendered to complete HTML at
 build time using the same React components as the browser. React hydrates this HTML
 for interactions; development and legacy project pages still support client rendering.
 The design, styles, contact endpoint, and existing route paths are unchanged.

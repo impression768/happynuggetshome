@@ -88,6 +88,13 @@ export const professionalProfile = {
   ],
   "capabilities": [
     {
+      "title": "Visa intake, document handling and payments",
+      "description": "Built multilingual email and group-roster intake, an AWS workflow for staff to review and deliver eVisas, and checkout that splits company credit and card payments per traveler.",
+      "projectIds": [
+        "yourvisa-ai"
+      ]
+    },
+    {
       "title": "AI orchestration and product integration",
       "description": "Connects model calls, deterministic logic, validation, recovery, and human oversight within product workflows. GenieHR includes production AI features and an implemented, tested Mastra workflow for structured CV extraction and scoring.",
       "projectIds": [

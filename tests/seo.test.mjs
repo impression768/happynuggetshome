@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = process.env.SEO_DIST ?? join(root, "dist");
 const origin = "https://livytech.space";
-const ids = ["geniehr", "insight-genie", "aded", "ai-matching-platform", "voice-insight", "wellbeing-platform", "data-collection", "scientific-research-platform", "ptbn", "personalized-book"];
+const ids = ["geniehr", "yourvisa-ai", "insight-genie", "aded", "ai-matching-platform", "voice-insight", "wellbeing-platform", "data-collection", "scientific-research-platform", "ptbn", "personalized-book"];
 const routes = ["/", "/experience/", ...ids.map((id) => `/projects/${id}/`)];
 const read = (path) => readFile(join(dist, path), "utf8");
 const htmlFor = (route) => read(`${route.slice(1)}index.html`);
@@ -119,7 +119,7 @@ test("expanded public experience is consistent, evidenced, and discoverable", as
   }
   assert.match(html, /Glance Tech<\/h3><p[^>]*>Full-Stack Developer<\/p>/);
   assert.match(markdown, /### Glance Tech\n\nFull-Stack Developer\n\nMar 2020 - Sep 2022/);
-  for (const id of ["geniehr", "aded", "voice-insight", "data-collection", "ptbn"]) {
+  for (const id of ["geniehr", "yourvisa-ai", "aded", "voice-insight", "data-collection", "ptbn"]) {
     assert.ok(html.includes(`href="/projects/${id}/"`), id);
     assert.ok(markdown.includes(`${origin}/projects/${id}/`), id);
   }
